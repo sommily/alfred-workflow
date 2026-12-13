@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>app.sommily.ip111</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>AE44F91B-D996-4DE0-9698-B48C5410C275</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>878F4CCC-7877-4A6F-BA99-FD136D58374B</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Sommily</string>
+	<key>description</key>
+	<string>查询国内、国外、谷歌三条线路的出口 IP 和归属地</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>IP 查询 · ip111.cn</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<false/>
+				<key>clipboardtextrtf</key>
+				<string>{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0\c84706\cname controlTextColor;}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf2 \{query\}}</string>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>878F4CCC-7877-4A6F-BA99-FD136D58374B</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>2</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>ip</string>
+				<key>queuedelaycustom</key>
+				<integer>6</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>正在查询三条线路…</string>
+				<key>script</key>
+				<string>exec /usr/bin/python3 -B ip.py</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>国内、国外、谷歌 · ip111.cn</string>
+				<key>title</key>
+				<string>查询出口 IP</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>AE44F91B-D996-4DE0-9698-B48C5410C275</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string># 出口 IP 查询
+
+在 Alfred 输入 ip，无需参数。用 ↑ ↓ 选择线路，按回车复制该线路的 IP 地址。
+
+同时请求 ip111.cn、us.ip111.cn 和 sspanel.net，分别对应网站的国内、国外、谷歌测试。每个服务都能看到该次连接的出口 IP。归属地由网站提供。谷歌测试使用网站内嵌的 sspanel.net 页面。
+
+若浏览器单独使用了代理，浏览器和 Alfred 的结果可能不同。</string>
+	<key>uidata</key>
+	<dict>
+		<key>878F4CCC-7877-4A6F-BA99-FD136D58374B</key>
+		<dict>
+			<key>xpos</key>
+			<real>340.0</real>
+			<key>ypos</key>
+			<real>90.0</real>
+		</dict>
+		<key>AE44F91B-D996-4DE0-9698-B48C5410C275</key>
+		<dict>
+			<key>xpos</key>
+			<real>80.0</real>
+			<key>ypos</key>
+			<real>90.0</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array/>
+	<key>variables</key>
+	<dict/>
+	<key>variablesdontexport</key>
+	<array/>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://ip111.cn/</string>
+</dict>
+</plist>

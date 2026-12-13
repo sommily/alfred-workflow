@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>app.sommily.translate.aihub.v2</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>7FCC869E-AD19-4810-B32B-E651EFC030B4</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A324E6DE-575B-48AE-A580-968AAE37D8B2</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>502C8545-9D4D-438A-A741-1CD6D87C4D10</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Sommily</string>
+	<key>description</key>
+	<string>gg 翻译 · 回车复制 · ⌥ 回车朗读</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>AI HUB 翻译 · 中英泰</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<false/>
+				<key>clipboardtextrtf</key>
+				<string>{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 HelveticaNeue;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0\c84706\cname controlTextColor;}
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs26 \cf2 \{query\}}</string>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>A324E6DE-575B-48AE-A580-968AAE37D8B2</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>0</integer>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>keyword</key>
+				<string>gg</string>
+				<key>queuedelaycustom</key>
+				<integer>6</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<false/>
+				<key>queuedelaymode</key>
+				<integer>2</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>AI HUB 正在翻译…</string>
+				<key>script</key>
+				<string>exec /usr/bin/python3 -B main.py "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>输入中文、英文或泰文</string>
+				<key>title</key>
+				<string>AI HUB 中英泰翻译</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>7FCC869E-AD19-4810-B32B-E651EFC030B4</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>0</integer>
+				<key>script</key>
+				<string>exec /usr/bin/python3 -B speech.py "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>502C8545-9D4D-438A-A741-1CD6D87C4D10</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string># AI HUB 翻译 · 中文 / English / ไทย
+
+输入一种语言，自动翻译成另外两种。首次使用时，在本窗口填写以下三项，保存后即可使用。
+
+## 连接 AI HUB
+
+1. **API 地址**　复制 AI HUB 提供的 Base URL，保留版本路径，例如 `https://example.com/v1`。请替换为自己的地址，工作流会自动补上 `/chat/completions`。
+2. **模型 ID**　从 AI HUB 的可用模型列表复制完整 ID。请选择支持 Chat Completions 的文本模型。
+3. **API Key**　从 AI HUB 复制有效的 API Key（Token），直接粘贴到 API Key 输入框。只填密钥本身，不加 `Bearer`、引号或空格。
+
+API Key 会明文显示并保存在 Alfred 偏好设置中，可能随设置同步。分享截图前请遮住密钥。更换密钥时，直接在这里覆盖并保存。
+
+## 试译一句
+
+唤出 Alfred，输入 `gg 早上好`，稍等片刻即可看到英文和泰文译文。用 ↑ ↓ 选择结果，按 ↩ 复制，按 ⌥ ↩ 朗读。
+
+输入停顿时，工作流会把文本发送到所填的 API 地址，可能产生多次计费请求。
+
+## 遇到问题
+
+- **401**　检查密钥是否完整、有效，有没有多写 Bearer。
+- **404**　核对 API 地址的版本路径和模型 ID。
+- **429**　检查可用额度，或稍后再试。
+</string>
+	<key>uidata</key>
+	<dict>
+		<key>502C8545-9D4D-438A-A741-1CD6D87C4D10</key>
+		<dict>
+			<key>note</key>
+			<string>Text To Speech</string>
+			<key>xpos</key>
+			<real>600.0</real>
+			<key>ypos</key>
+			<real>350.0</real>
+		</dict>
+		<key>7FCC869E-AD19-4810-B32B-E651EFC030B4</key>
+		<dict>
+			<key>note</key>
+			<string>翻译 Translate</string>
+			<key>xpos</key>
+			<real>320.0</real>
+			<key>ypos</key>
+			<real>195.0</real>
+		</dict>
+		<key>A324E6DE-575B-48AE-A580-968AAE37D8B2</key>
+		<dict>
+			<key>xpos</key>
+			<real>745.0</real>
+			<key>ypos</key>
+			<real>30.0</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>https://example.com/v1</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>填写 AI HUB 的 HTTPS Base URL，保留版本路径。</string>
+			<key>label</key>
+			<string>API 地址</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>AI_HUB_BASE_URL</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>粘贴完整模型 ID</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>使用 AI HUB 中已开通的模型。</string>
+			<key>label</key>
+			<string>模型 ID</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>AI_HUB_MODEL</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>直接粘贴 API Key</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>不加 Bearer。密钥明文保存，可能随 Alfred 设置同步。</string>
+			<key>label</key>
+			<string>API Key</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>AI_HUB_TOKEN</string>
+		</dict>
+	</array>
+	<key>variables</key>
+	<dict/>
+	<key>variablesdontexport</key>
+	<array>
+		<string>AI_HUB_TOKEN</string>
+	</array>
+	<key>version</key>
+	<string>2.1.0</string>
+	<key>webaddress</key>
+	<string></string>
+</dict>
+</plist>
